@@ -1,6 +1,6 @@
 # Counterflow
 
-Playwright tests for one VORTEX customer journey: finding a product, placing an order, and recovering from a declined payment.
+Playwright tests for one VORTEX customer journey: finding a product, validating checkout, placing an order, and recovering from a declined payment.
 
 Counterflow is a separate test project. It prepares a pinned copy of [VORTEX](https://github.com/panigrahi-shubham/vortex-automation-playground), runs it locally in legacy in-memory mode, and drives it with Playwright. It does not test the public demo or use PostgreSQL.
 
@@ -22,6 +22,7 @@ Playwright starts VORTEX on `http://127.0.0.1:3000`. The global setup checks tha
 
 - A customer searches for the Robot Building Kit, checks out, and finds the placed order in order history.
 - A declined payment leaves the cart intact and creates no order. The customer can retry with a valid card and place exactly one order.
+- Missing required address fields show validation errors, keep checkout on the address step, and leave the cart unchanged.
 
 Fixtures create isolated shoppers. Page objects hold repeated selectors and user actions. The test bodies keep the workflow and its expected results visible.
 
@@ -35,6 +36,6 @@ npm run report
 
 GitHub Actions runs the type check and browser suite on pushes and pull requests, then uploads the Playwright report.
 
-Latest successful run: [2 tests passed in GitHub Actions](https://github.com/Dpkch06/Counterflow/actions/runs/47514934478).
+Latest successful run: [3 tests passed in GitHub Actions](https://github.com/Dpkch06/Counterflow/actions/runs/47519262780).
 
 See [the project plan](docs/PROJECT_PLAN.md) for scope and acceptance criteria.
