@@ -60,5 +60,5 @@ Fixtures create a unique shopper and sign the browser into that account. Page ob
 
 - Phase 1: selected the order-placement workflow and pinned VORTEX at the revision above.
 - Phase 2: implemented the successful order and declined-payment recovery cases. Both passed locally in memory mode.
-- Phase 3: the initial GitHub Actions run passed both cases. The follow-up changes update the workflow actions to a Node 24 runtime; that run is in progress after the push.
-- Phase 4: README and project plan are in place. Add the final passing CI run link after the updated workflow completes.
+- Phase 3: the workflow passed both cases in GitHub Actions after updating the actions to a Node 24 runtime.
+- Phase 4: README and project plan are in place, with a link to the passing workflow run.
