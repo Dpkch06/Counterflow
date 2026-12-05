@@ -36,6 +36,6 @@ npm run report
 
 GitHub Actions runs the type check and browser suite on pushes and pull requests, then uploads the Playwright report.
 
-Latest successful run: [3 tests passed in GitHub Actions](https://github.com/Dpkch06/Counterflow/actions/runs/47519262780).
+Verified run: [3 tests passed in GitHub Actions](https://github.com/Dpkch06/Counterflow/actions/runs/47519448727).
 
 See [the project plan](docs/PROJECT_PLAN.md) for scope and acceptance criteria.
