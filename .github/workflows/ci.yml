@@ -1,0 +1,43 @@
+name: Counterflow tests
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  in-memory-order-workflow:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - name: Check out Counterflow
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+
+      - name: Install Counterflow dependencies
+        run: npm ci
+
+      - name: Install Chromium
+        run: npx playwright install --with-deps chromium
+
+      - name: Prepare the pinned VORTEX test app
+        run: npm run setup:vortex
+
+      - name: Type check
+        run: npm run typecheck
+
+      - name: Run the order workflow in memory mode
+        run: npm test
+
+      - name: Upload Playwright report
+        if: ${{ !cancelled() }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: counterflow-playwright-report
+          path: playwright-report/
+          retention-days: 14
