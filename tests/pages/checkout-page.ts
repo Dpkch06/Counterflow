@@ -8,14 +8,22 @@ export class CheckoutPage {
     return this.page.getByRole('list', { name: 'Checkout progress' }).locator('[aria-current="step"]');
   }
 
+  field(label: string) {
+    return this.page.getByLabel(label, { exact: true });
+  }
+
+  error(field: string) {
+    return this.page.getByTestId(`${field}-error`);
+  }
+
   async fillAddress(): Promise<void> {
-    await this.page.getByLabel('Full name', { exact: true }).fill(address.fullName);
-    await this.page.getByLabel('Phone', { exact: true }).fill(address.phone);
-    await this.page.getByLabel('Address line 1', { exact: true }).fill(address.line1);
-    await this.page.getByLabel('City', { exact: true }).fill(address.city);
-    await this.page.getByLabel('Country', { exact: true }).selectOption({ label: 'India' });
-    await this.page.getByLabel('State / region', { exact: true }).selectOption(address.state);
-    await this.page.getByLabel('Postal code', { exact: true }).fill(address.zip);
+    await this.field('Full name').fill(address.fullName);
+    await this.field('Phone').fill(address.phone);
+    await this.field('Address line 1').fill(address.line1);
+    await this.field('City').fill(address.city);
+    await this.field('Country').selectOption({ label: 'India' });
+    await this.field('State / region').selectOption(address.state);
+    await this.field('Postal code').fill(address.zip);
   }
 
   async continueToDelivery(): Promise<void> {

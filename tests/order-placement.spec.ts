@@ -63,3 +63,24 @@ test.describe('Place an order', () => {
     expect(await vortex.orderCount(shopper)).toBe(1);
   });
 });
+
+test.describe('Checkout address validation', () => {
+  test('required address fields block progress and preserve the cart', async ({ page, shopper, vortex, checkoutPage }) => {
+    await vortex.addProduct(shopper, product.id);
+    await page.goto('/checkout/address');
+    await checkoutPage.expectStep('Address');
+    await checkoutPage.field('Full name').clear();
+
+    await checkoutPage.continueToDelivery();
+
+    await expect(page).toHaveURL('/checkout/address');
+    await expect(checkoutPage.error('fullName')).toHaveText('Full name is required');
+    await expect(checkoutPage.error('phone')).toHaveText('Phone must be 10 digits');
+    await expect(checkoutPage.error('line1')).toHaveText('Address is required');
+    await expect(checkoutPage.error('city')).toHaveText('City is required');
+    await expect(checkoutPage.error('country')).toHaveText('Select a country');
+    await expect(checkoutPage.field('Full name')).toBeFocused();
+    expect(await vortex.cartItemCount(shopper)).toBe(1);
+    expect(await vortex.orderCount(shopper)).toBe(0);
+  });
+});
